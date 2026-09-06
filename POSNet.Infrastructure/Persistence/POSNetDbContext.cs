@@ -25,6 +25,8 @@ public partial class POSNetDbContext : DbContext
 
     public virtual DbSet<Compra> Compras { get; set; }
 
+    public virtual DbSet<ConfiguracionEmpresa> ConfiguracionEmpresas { get; set; }
+
     public virtual DbSet<DetalleCompra> DetalleCompras { get; set; }
 
     public virtual DbSet<DetalleVentum> DetalleVenta { get; set; }
@@ -45,14 +47,9 @@ public partial class POSNetDbContext : DbContext
 
     public virtual DbSet<Venta> Ventas { get; set; }
 
-   
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
-
-
         modelBuilder.ApplyConfigurationsFromAssembly(Assembly.GetExecutingAssembly());
         base.OnModelCreating(modelBuilder);
     }
-
-   
 }

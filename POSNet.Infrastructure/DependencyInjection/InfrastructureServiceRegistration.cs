@@ -40,6 +40,7 @@ namespace POSNet.Infrastructure.DependencyInjection
             services.AddScoped<ITokenRepository, TokenRepository>();
             services.AddScoped<IRolRepository, RolRepository>();
             services.AddScoped<IUserRolRepository, UserRolRepository>();
+            services.AddScoped<IConfigCompanyRepository, ConfigCompanyRepository>();
 
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
