@@ -8,7 +8,7 @@ using POSNet.Application.DTOs;
 
 namespace POSNet.Application.Features.Compras.Commands
 {
-    public record CreateCompraCommand(int IdUsuario, int IdProveedor, int NumeroCompra, decimal SubTotal, decimal Total, IEnumerable<DetalleCompraDTO> DetalleCompra) : IRequest
+    public record CreateCompraCommand(int IdUsuario, int IdProveedor, int IdEstado, string NumeroCompra, decimal SubTotal, decimal Total, IEnumerable<DetalleCompraDTO> DetalleCompra) : IRequest
     {
     }
 }

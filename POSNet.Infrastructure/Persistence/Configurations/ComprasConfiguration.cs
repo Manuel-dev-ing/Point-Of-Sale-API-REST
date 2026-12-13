@@ -19,6 +19,7 @@ namespace POSNet.Infrastructure.Persistence.Configurations
 
             entity.Property(e => e.Id).HasColumnName("id");
             entity.Property(e => e.Fecha).HasColumnName("fecha");
+            entity.Property(e => e.IdEstado).HasColumnName("id_estado");
             entity.Property(e => e.IdProveedor).HasColumnName("id_proveedor");
             entity.Property(e => e.IdUsuario).HasColumnName("id_usuario");
             entity.Property(e => e.NumeroCompra)
@@ -30,6 +31,10 @@ namespace POSNet.Infrastructure.Persistence.Configurations
             entity.Property(e => e.Total)
                 .HasColumnType("decimal(18, 2)")
                 .HasColumnName("total");
+
+            entity.HasOne(d => d.IdEstadoNavigation).WithMany(p => p.Compras)
+                .HasForeignKey(d => d.IdEstado)
+                .HasConstraintName("FK_compras_tipo_estado");
 
             entity.HasOne(d => d.IdProveedorNavigation).WithMany(p => p.Compras)
                 .HasForeignKey(d => d.IdProveedor)

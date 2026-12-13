@@ -34,6 +34,7 @@ namespace POSNet.Application.Features.Compras.Commands.Handlers
                 {
                     IdUsuario = request.IdUsuario,
                     IdProveedor = request.IdProveedor,
+                    IdEstado = request.IdEstado,
                     NumeroCompra = request.NumeroCompra.ToString(),
                     SubTotal = request.SubTotal,
                     Total = request.Total,

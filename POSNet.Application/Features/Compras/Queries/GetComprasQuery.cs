@@ -4,10 +4,11 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using MediatR;
+using POSNet.Application.DTOs;
 
 namespace POSNet.Application.Features.Compras.Queries
 {
-    public record GetComprasQuery() : IRequest<int>
+    public record GetComprasQuery() : IRequest<IQueryable<CompraDTO>>
     {
     }
 }

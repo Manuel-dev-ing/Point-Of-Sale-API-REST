@@ -8,22 +8,26 @@ using POSNet.Application.Interfaces;
 
 namespace POSNet.Application.Features.Compras.Queries.Handlers
 {
-    public class GetComprasQueryHandler : IRequestHandler<GetComprasQuery, int>
+    public class GetTotalSpendComprasQueryHandler : IRequestHandler<GetTotalSpend, decimal>
     {
         private readonly IComprasRepository comprasRepository;
 
-        public GetComprasQueryHandler(IComprasRepository comprasRepository)
+        public GetTotalSpendComprasQueryHandler(IComprasRepository comprasRepository)
         {
             this.comprasRepository = comprasRepository;
         }
 
-
-        public async Task<int> Handle(GetComprasQuery request, CancellationToken cancellationToken)
+        public async Task<decimal> Handle(GetTotalSpend request, CancellationToken cancellationToken)
         {
+            var spend = await comprasRepository.getTotalSpend();
 
-            var total = await comprasRepository.getTotalCompras();
+            return spend;
 
-            return total;
         }
+
+
     }
+
+
+
 }

@@ -41,6 +41,8 @@ public partial class POSNetDbContext : DbContext
 
     public virtual DbSet<Rol> Rols { get; set; }
 
+    public virtual DbSet<TipoEstado> TipoEstados { get; set; }
+
     public virtual DbSet<Usuario> Usuarios { get; set; }
 
     public virtual DbSet<UsuarioRol> UsuarioRols { get; set; }
